@@ -9,6 +9,7 @@ import { VoteBar } from '@/components/room/VoteBar'
 import { DJQueue } from '@/components/room/DJQueue'
 import { ChatPanel } from '@/components/room/ChatPanel'
 import { TrackSearch } from '@/components/room/TrackSearch'
+import { PlayerErrorBoundary } from '@/components/room/PlayerErrorBoundary'
 import { Badge } from '@/components/ui/badge'
 
 interface Room {
@@ -100,11 +101,13 @@ export function RoomView({ room, userId, username }: RoomViewProps) {
       <div className="flex flex-1 overflow-hidden">
         {/* Left: video + controls */}
         <div className="flex flex-col flex-1 min-w-0">
-          <VideoPlayer
-            nowPlaying={state.nowPlaying}
-            serverTimeOffset={state.serverTimeOffset}
-            onEnded={handleTrackEnded}
-          />
+          <PlayerErrorBoundary>
+            <VideoPlayer
+              nowPlaying={state.nowPlaying}
+              serverTimeOffset={state.serverTimeOffset}
+              onEnded={handleTrackEnded}
+            />
+          </PlayerErrorBoundary>
           <NowPlaying nowPlaying={state.nowPlaying} />
           <VoteBar
             votes={state.votes}
