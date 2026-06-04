@@ -1,0 +1,13 @@
+{
+  "name": "booth-partykit",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "partykit dev",
+    "deploy": "partykit deploy"
+  },
+  "dependencies": {
+    "jose": "^6.2.3",
+    "partykit": "^0.0.111"
+  }
+}
