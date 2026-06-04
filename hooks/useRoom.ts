@@ -44,9 +44,21 @@ export function useRoom({ slug, userId }: UseRoomOptions) {
     let socket: PartySocket
 
     async function connect() {
-      // Get short-lived JWT from Next.js
       const res = await fetch(`/api/rooms/${slug}/party-token`)
-      if (!res.ok) return
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}))
+        console.error('[booth] party-token fetch failed', res.status, body)
+        setState(s => ({
+          ...s,
+          messages: [...s.messages, {
+            id: crypto.randomUUID(),
+            userId: 'system', username: 'system', avatarId: '',
+            content: `Connection error: ${body?.error ?? res.statusText}`,
+            msgType: 'system', sentAt: Date.now(),
+          }],
+        }))
+        return
+      }
       const { token } = await res.json()
 
       socket = new PartySocket({
