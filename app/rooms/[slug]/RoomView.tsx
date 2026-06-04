@@ -64,6 +64,10 @@ export function RoomView({ room, userId, username }: RoomViewProps) {
     send({ type: 'SKIP' })
   }
 
+  function handleRemoveFromQueue(targetUserId: string) {
+    send({ type: 'QUEUE_REMOVE', targetUserId })
+  }
+
   return (
     <div className="h-screen flex flex-col bg-background overflow-hidden">
       {/* Header */}
@@ -140,10 +144,12 @@ export function RoomView({ room, userId, username }: RoomViewProps) {
               members={state.members}
               nowPlayingDjId={state.nowPlaying?.djUserId ?? null}
               userId={userId}
+              canModerate={canModerate}
               inQueue={inQueue}
               onJoin={handleJoinQueue}
               onLeave={handleLeaveQueue}
               onAddTrack={() => setShowSearch(true)}
+              onRemoveFromQueue={handleRemoveFromQueue}
             />
           </div>
           <div className="flex-1 overflow-hidden">

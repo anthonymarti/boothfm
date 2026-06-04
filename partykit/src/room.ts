@@ -80,6 +80,11 @@ export default class BoothRoom implements Party.Server {
     if (!userId) return
     this.state.connToUser.delete(conn.id)
     this.state.members.delete(userId)
+    // Remove from DJ queue on disconnect
+    if (this.state.djQueue.includes(userId)) {
+      this.state.djQueue = this.state.djQueue.filter(id => id !== userId)
+      this.broadcastQueueUpdate()
+    }
     this.broadcastAll({ type: 'MEMBER_LEAVE', userId })
   }
 
@@ -117,6 +122,9 @@ export default class BoothRoom implements Party.Server {
         break
       case 'KICK':
         if (this.canModerate(member)) this.handleKick(msg.targetUserId)
+        break
+      case 'QUEUE_REMOVE':
+        if (this.canModerate(member)) this.handleQueueLeave(msg.targetUserId)
         break
       case 'ROLE_SET':
         if (this.canModerate(member)) this.handleRoleSet(msg.targetUserId, msg.role)

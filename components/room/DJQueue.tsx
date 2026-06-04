@@ -10,10 +10,12 @@ interface DJQueueProps {
   members: Map<string, Member>
   nowPlayingDjId: string | null
   userId: string
+  canModerate: boolean
   inQueue: boolean
   onJoin: () => void
   onLeave: () => void
   onAddTrack: () => void
+  onRemoveFromQueue: (targetUserId: string) => void
 }
 
 export function DJQueue({
@@ -21,10 +23,12 @@ export function DJQueue({
   members,
   nowPlayingDjId,
   userId,
+  canModerate,
   inQueue,
   onJoin,
   onLeave,
   onAddTrack,
+  onRemoveFromQueue,
 }: DJQueueProps) {
   return (
     <div className="flex flex-col h-full">
@@ -44,15 +48,27 @@ export function DJQueue({
             const m = members.get(uid)
             const isPlaying = uid === nowPlayingDjId
             const isMe = uid === userId
+            const showRemove = canModerate && !isMe
             return (
               <div
                 key={uid}
-                className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-sm ${isPlaying ? 'bg-primary/10' : ''}`}
+                className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-sm group ${isPlaying ? 'bg-primary/10' : ''}`}
               >
                 <span className="text-xs text-muted-foreground w-4">{i + 1}</span>
-                <span className="flex-1 truncate font-medium">{m?.username ?? uid}</span>
+                <span className="flex-1 truncate font-medium">
+                  {m?.username ?? uid.slice(0, 8) + '…'}
+                </span>
                 {isPlaying && <Badge variant="secondary" className="text-xs">playing</Badge>}
                 {isMe && !isPlaying && <Badge variant="outline" className="text-xs">you</Badge>}
+                {showRemove && (
+                  <button
+                    onClick={() => onRemoveFromQueue(uid)}
+                    className="opacity-0 group-hover:opacity-100 text-xs text-destructive hover:underline transition-opacity"
+                    title="Remove from queue"
+                  >
+                    ✕
+                  </button>
+                )}
               </div>
             )
           })}

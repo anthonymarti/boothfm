@@ -39,6 +39,7 @@ export type ClientMessage =
   | { type: 'CHAT'; content: string; msgType?: 'chat' | 'emote' }
   | { type: 'SKIP' }
   | { type: 'KICK'; targetUserId: string }
+  | { type: 'QUEUE_REMOVE'; targetUserId: string }
   | { type: 'ROLE_SET'; targetUserId: string; role: Role }
   | { type: 'REQUEST_ADVANCE' }
 
