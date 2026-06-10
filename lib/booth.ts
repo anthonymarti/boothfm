@@ -17,8 +17,9 @@ export function slugHue(slug: string): HueName {
   return HUE_KEYS[n % HUE_KEYS.length]
 }
 
-/** Return rgba(...) with given alpha from a hex color */
+/** Return rgba(...) with given alpha from a hex color (falls back to purple for CSS vars) */
 export function hexA(hex: string, alpha: number): string {
+  if (!hex || hex.startsWith('var')) return `rgba(168,85,247,${alpha})`
   const h = hex.replace('#', '')
   const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h
   const r = parseInt(full.slice(0, 2), 16)

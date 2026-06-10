@@ -7,6 +7,8 @@ interface VideoPlayerProps {
   nowPlaying: NowPlaying | null
   serverTimeOffset: number
   onEnded: () => void
+  /** Fill the parent box (no forced 16:9, no placeholder) — used inside the club LED wall */
+  fill?: boolean
 }
 
 function callPlayer(player: YT.Player | null, fn: (p: YT.Player) => void) {
@@ -15,7 +17,7 @@ function callPlayer(player: YT.Player | null, fn: (p: YT.Player) => void) {
   } catch {}
 }
 
-export function VideoPlayer({ nowPlaying, serverTimeOffset, onEnded }: VideoPlayerProps) {
+export function VideoPlayer({ nowPlaying, serverTimeOffset, onEnded, fill }: VideoPlayerProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<YT.Player | null>(null)
   const nowPlayingRef = useRef(nowPlaying)
@@ -81,8 +83,8 @@ export function VideoPlayer({ nowPlaying, serverTimeOffset, onEnded }: VideoPlay
   }
 
   return (
-    <div className="relative w-full aspect-video bg-black">
-      {!nowPlaying && (
+    <div className={fill ? 'relative w-full h-full bg-black' : 'relative w-full aspect-video bg-black'}>
+      {!fill && !nowPlaying && (
         <div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-sm">
           No track playing
         </div>

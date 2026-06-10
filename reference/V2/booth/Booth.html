@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Booth — Social DJ Rooms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  /* surfaces */
+  --bg:#080810;
+  --bg-grad-1:#0c0a1a;
+  --bg-grad-2:#080810;
+  --panel:#101020;
+  --panel-2:#15152a;
+  --panel-3:#1c1c38;
+  --hairline:rgba(168,134,255,0.10);
+  --hairline-2:rgba(168,134,255,0.18);
+
+  /* text */
+  --text:#e8e6f0;
+  --text-2:#a9a6c4;
+  --text-3:#6f6c8e;
+
+  /* accents */
+  --purple:#a855f7;
+  --purple-deep:#7c3aed;
+  --cyan:#22d3ee;
+  --cyan-deep:#06b6d4;
+  --magenta:#e879f9;
+  --green:#4ade80;
+  --rose:#fb7185;
+  --amber:#fbbf24;
+
+  /* dynamic (driven by tweaks) */
+  --accent:#a855f7;
+  --accent-2:#22d3ee;
+  --glow: 0.85;        /* 0..1 multiplier */
+  --glass: 14px;       /* blur radius */
+  --panel-alpha:0.72;
+
+  --r-sm:8px;
+  --r:12px;
+  --r-lg:18px;
+  --r-xl:26px;
+
+  --font:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1200px 700px at 78% -8%, rgba(124,58,237,0.16), transparent 55%),
+    radial-gradient(900px 600px at 8% 108%, rgba(34,211,238,0.10), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  min-height:100vh;
+}
+#root{min-height:100vh;}
+
+::selection{background:rgba(168,85,247,0.32);color:#fff;}
+
+/* scrollbars */
+*::-webkit-scrollbar{width:10px;height:10px;}
+*::-webkit-scrollbar-thumb{background:rgba(168,134,255,0.18);border-radius:20px;border:2px solid transparent;background-clip:padding-box;}
+*::-webkit-scrollbar-thumb:hover{background:rgba(168,134,255,0.32);background-clip:padding-box;}
+*::-webkit-scrollbar-track{background:transparent;}
+
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,textarea,select{font-family:inherit;}
+a{color:inherit;text-decoration:none;}
+
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulseGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,0.55), 0 0 14px rgba(74,222,128,0.45);}
+  50%{box-shadow:0 0 0 4px rgba(74,222,128,0.0), 0 0 22px rgba(74,222,128,0.65);}
+}
+@keyframes dotPulse{0%,100%{opacity:0.35;}50%{opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes scaleIn{from{opacity:0;transform:translateY(8px) scale(0.985);}to{opacity:1;transform:none;}}
+@keyframes barPulse{0%,100%{transform:scaleY(0.35);}50%{transform:scaleY(1);}}
+@keyframes sheen{0%{background-position:-180% 0;}100%{background-position:180% 0;}}
+@keyframes floatSlow{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* ---- club / dance floor ---- */
+@keyframes danceA{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-9px) rotate(4deg);}}
+@keyframes danceB{0%,100%{transform:translateY(-2px) rotate(5deg);}50%{transform:translateY(-13px) rotate(-5deg);}}
+@keyframes danceC{0%,30%{transform:translateY(0) scaleY(1);}50%{transform:translateY(-7px) scaleY(1.06);}70%,100%{transform:translateY(0) scaleY(1);}}
+@keyframes danceD{0%,100%{transform:translateY(-1px) rotate(-8deg) translateX(-2px);}50%{transform:translateY(-12px) rotate(8deg) translateX(2px);}}
+@keyframes tileGlow{0%,100%{opacity:.10;}50%{opacity:.6;}}
+@keyframes beamSwing{0%{transform:translateX(-50%) rotate(-9deg);}100%{transform:translateX(-50%) rotate(9deg);}}
+@keyframes floatEmote{0%{opacity:0;transform:translateX(-50%) translateY(0) scale(.5);}14%{opacity:1;}100%{opacity:0;transform:translateX(-50%) translateY(-160px) scale(1.45);}}
+@keyframes twinkle{0%,100%{opacity:.3;}50%{opacity:1;}}
+@keyframes hazeDrift{0%{transform:translateX(-6%);}100%{transform:translateX(6%);}}
+@keyframes shadowPulse{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.5;}50%{transform:translateX(-50%) scaleX(.8);opacity:.32;}}
+@keyframes comboPop{0%{opacity:0;transform:translate(-50%,6px) scale(.7);}30%{opacity:1;transform:translate(-50%,0) scale(1.12);}100%{opacity:1;transform:translate(-50%,0) scale(1);}}
+@keyframes hipShine{0%{background-position:-120% 0;}100%{background-position:220% 0;}}
+@keyframes confettiFall{0%{opacity:0;transform:translateY(-30px) rotateZ(0deg);}8%{opacity:1;}100%{opacity:.15;transform:translateY(470px) rotateZ(640deg);}}
+@keyframes wildPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-3deg);}45%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(1deg);}65%{transform:translate(-50%,-50%) scale(.97);}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0);}}
+@keyframes wildRing{0%{opacity:.9;transform:translate(-50%,-50%) scale(.2);}100%{opacity:0;transform:translate(-50%,-50%) scale(2.6);}}
+
+.fade-up{animation:fadeUp .5s cubic-bezier(.2,.7,.2,1) both;}
+.fade-in{animation:fadeIn .4s ease both;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" rx="22" fill="#0c0a1a"/>
+    <g transform="translate(50 50)">
+      <circle r="20" fill="none" stroke="#a855f7" stroke-width="3"/>
+      <circle r="6" fill="#22d3ee"/>
+    </g>
+  </svg>
+</template>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="ui.jsx"></script>
+<script type="text/babel" src="screens.jsx"></script>
+<script type="text/babel" src="club.jsx"></script>
+<script type="text/babel" src="room.jsx"></script>
+<script type="text/babel" src="boot.jsx"></script>
+</body>
+</html>

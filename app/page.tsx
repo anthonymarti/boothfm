@@ -91,7 +91,7 @@ export default function HomePage() {
           }}>
             <span style={{ color: 'var(--text)' }}>Take the </span>
             <span style={{
-              background: 'linear-gradient(120deg, var(--accent), var(--accent-2))',
+              backgroundImage: 'linear-gradient(120deg, var(--accent), var(--accent-2))',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
               textShadow: 'none',
               filter: 'drop-shadow(0 0 40px rgba(168,85,247,0.5))',
